@@ -84,6 +84,7 @@ describe('ImportErrorStep', () => {
         error={{ code: 'QUOTA_EXCEEDED', detail: 'free 10, required 99' }}
         onRetry={() => undefined}
       />,
+      { wrapper: MemoryRouter },
     );
     expect(
       screen.getByText('Not enough free storage on this device for this export.'),
@@ -94,14 +95,19 @@ describe('ImportErrorStep', () => {
   });
 
   it('shows the cancelled message on CANCELLED', () => {
-    render(<ImportErrorStep error={{ code: 'CANCELLED', detail: '' }} onRetry={() => undefined} />);
+    render(
+      <ImportErrorStep error={{ code: 'CANCELLED', detail: '' }} onRetry={() => undefined} />,
+      { wrapper: MemoryRouter },
+    );
     expect(screen.getByText('Import cancelled. Nothing was imported.')).toBeInTheDocument();
   });
 
   it('retries via the button', async () => {
     const user = userEvent.setup();
     const onRetry = vi.fn();
-    render(<ImportErrorStep error={{ code: 'INTERNAL', detail: '' }} onRetry={onRetry} />);
+    render(<ImportErrorStep error={{ code: 'INTERNAL', detail: '' }} onRetry={onRetry} />, {
+      wrapper: MemoryRouter,
+    });
     await user.click(screen.getByRole('button', { name: 'Try another file' }));
     expect(onRetry).toHaveBeenCalledTimes(1);
   });

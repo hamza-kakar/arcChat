@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { en } from '../../i18n/en';
+import { ImportCloseButton } from './import-close-button';
 import { APP_VERSION } from '../../config';
 import { PARSER_VERSION } from '../../../core/parser';
 import type { ImportError } from '../../../workers/import-detect';
@@ -27,7 +28,8 @@ export function ImportErrorStep({ error, onRetry }: ImportErrorStepProps) {
   );
 
   return (
-    <main className="safe-area bg-surface flex min-h-dvh">
+    <main className="safe-area bg-surface relative flex min-h-dvh">
+      <ImportCloseButton />
       <div className="mx-auto flex w-full max-w-md flex-col justify-center gap-4 px-6">
         <h1 className="text-text text-2xl font-bold">{en.import.errorTitle}</h1>
         <p className="text-text" dir="auto">

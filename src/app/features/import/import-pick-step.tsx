@@ -1,5 +1,6 @@
 import { useId } from 'react';
 import { en } from '../../i18n/en';
+import { ImportCloseButton } from './import-close-button';
 
 /** Props for {@link ImportPickStep}. */
 export interface ImportPickStepProps {
@@ -12,7 +13,8 @@ export interface ImportPickStepProps {
 export function ImportPickStep({ onPicked }: ImportPickStepProps) {
   const inputId = useId();
   return (
-    <main className="safe-area bg-surface flex min-h-dvh">
+    <main className="safe-area bg-surface relative flex min-h-dvh">
+      <ImportCloseButton />
       <div className="mx-auto flex w-full max-w-md flex-col justify-center gap-4 px-6">
         <h1 className="text-text text-2xl font-bold">{en.import.pickTitle}</h1>
         <p className="text-text-muted">{en.import.pickBody}</p>

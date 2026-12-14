@@ -2,6 +2,7 @@ import { isIosSafari } from '../../../platform/install';
 import { APP_NAME } from '../../config';
 import { en } from '../../i18n/en';
 import { formatString } from '../../i18n/format-string';
+import { ImportCloseButton } from './import-close-button';
 
 /** Props for {@link InstallGate}. */
 export interface InstallGateProps {
@@ -20,7 +21,8 @@ export function InstallGate({ onProceed }: InstallGateProps) {
   const title = formatString(en.install.gateTitle, { appName: APP_NAME });
   const body = formatString(en.install.gateBody, { appName: APP_NAME });
   return (
-    <main className="safe-area bg-surface flex min-h-dvh">
+    <main className="safe-area bg-surface relative flex min-h-dvh">
+      <ImportCloseButton />
       <div className="mx-auto flex w-full max-w-md flex-col justify-center gap-4 px-6">
         <h1 className="text-text text-2xl font-bold">{title}</h1>
         <p className="text-text-muted">{body}</p>

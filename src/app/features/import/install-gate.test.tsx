@@ -2,11 +2,15 @@
  * Install gate tests: the gate blocks when not standalone and
  * offers the explicit bypass; standalone skips it entirely.
  */
-import { render, screen } from '@testing-library/react';
+import { render as renderUi, screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { InstallGate } from './install-gate';
 import { installGateDone } from './install-gate-state';
+
+/** The screens carry a close link, so they render inside a router. */
+const render = (ui: React.ReactElement) => renderUi(ui, { wrapper: MemoryRouter });
 
 describe('InstallGate', () => {
   it('renders the gate with iOS instructions when not standalone', () => {

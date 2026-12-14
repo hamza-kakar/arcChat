@@ -3,11 +3,15 @@
  * detection with the chosen order; the title edit and start button carry
  * the confirmed choices.
  */
-import { render, screen } from '@testing-library/react';
+import { render as renderUi, screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { ImportConfirmStep } from './import-confirm-step';
 import type { DetectReport } from '../../../workers/import-detect';
+
+/** The screens carry a close link, so they render inside a router. */
+const render = (ui: React.ReactElement) => renderUi(ui, { wrapper: MemoryRouter });
 
 /** A detect report for an ambiguous iOS group export. */
 function reportWith(orderSource: 'unambiguous' | 'locale-hint' | 'user'): DetectReport {
