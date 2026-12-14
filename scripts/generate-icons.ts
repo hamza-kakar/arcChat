@@ -2,8 +2,8 @@
  * Generates the app icons (public/icons/*.png, public/apple-touch-icon.png)
  * from a single vector design defined below. Pure Node — PNG encoding is done
  * with zlib plus a hand-rolled chunk writer, so no rasterizer dependency is
- * needed (ADR 0006). The design is original artwork: a rounded-square badge
- * with a chat bubble and three dots.
+ * needed (ADR 0006). The design is the arcChat logo: a mint chat bubble
+ * (a dome over a banded body, with a smile) on deep navy.
  *
  * The iOS launch images (public/splash/*.png, sizes in splash-screens.ts)
  * are the same badge centered on each theme's surface color.
@@ -81,8 +81,8 @@ function encodePng(width: number, height: number, rgba: Uint8Array): Buffer {
 /* ---------- Vector design (1024-unit space) ---------- */
 
 type Rgb = readonly [number, number, number];
-const BADGE_COLOR: Rgb = [14, 124, 102]; // #0E7C66, the accent token
-const BUBBLE_COLOR: Rgb = [255, 255, 255];
+const BADGE_COLOR: Rgb = [2, 6, 35]; // #020623, deep navy
+const BUBBLE_COLOR: Rgb = [59, 245, 196]; // #3BF5C4, mint
 
 interface Point {
   readonly x: number;
@@ -136,28 +136,73 @@ interface IconDesign {
   readonly badgeRadius: number;
 }
 
+/** The artwork is drawn on a 1254-unit square (the source logo's size). */
+const ART_SCALE = 1254 / 1024;
+
+/** Smile: the lower half of an elliptical ring with round ends. */
+const SMILE = { cx: 625, cy: 705, rx: 175, ry: 105, half: 34 } as const;
+
+function insideSmile(p: Point): boolean {
+  const capLeft: Circle = { center: { x: SMILE.cx - SMILE.rx, y: SMILE.cy }, radius: SMILE.half };
+  const capRight: Circle = { center: { x: SMILE.cx + SMILE.rx, y: SMILE.cy }, radius: SMILE.half };
+  if (insideCircle(p, capLeft) || insideCircle(p, capRight)) {
+    return true;
+  }
+  if (p.y < SMILE.cy) {
+    return false;
+  }
+  const ellipse = (rx: number, ry: number): number =>
+    ((p.x - SMILE.cx) / rx) ** 2 + ((p.y - SMILE.cy) / ry) ** 2;
+  return (
+    ellipse(SMILE.rx + SMILE.half, SMILE.ry + SMILE.half) <= 1 &&
+    ellipse(SMILE.rx - SMILE.half, SMILE.ry - SMILE.half) > 1
+  );
+}
+
+/** The bubble: a dome over a band-separated body with a tail. */
+function insideBubble(p: Point): boolean {
+  // Dome: a circle cut flat at the band.
+  if (p.y <= 568 && insideCircle(p, { center: { x: 625, y: 596 }, radius: 384 })) {
+    return true;
+  }
+  const tail: readonly Triangle[] = [
+    [
+      { x: 324, y: 930 },
+      { x: 312, y: 1045 },
+      { x: 350, y: 1062 },
+    ],
+    [
+      { x: 324, y: 930 },
+      { x: 350, y: 1062 },
+      { x: 475, y: 950 },
+    ],
+  ];
+  if (tail.some((triangle) => insideTriangle(p, triangle))) {
+    return true;
+  }
+  // Body: square top corners, rounded bottom corners.
+  if (p.x < 242 || p.x > 1010 || p.y < 607 || p.y > 952) {
+    return false;
+  }
+  const corner = 110;
+  const cornerY = 952 - corner;
+  if (p.y > cornerY && p.x < 242 + corner) {
+    return insideCircle(p, { center: { x: 242 + corner, y: cornerY }, radius: corner });
+  }
+  if (p.y > cornerY && p.x > 1010 - corner) {
+    return insideCircle(p, { center: { x: 1010 - corner, y: cornerY }, radius: corner });
+  }
+  return true;
+}
+
 /** Topmost opaque color at a design-space point, or null when transparent. */
 function colorAt(p: Point, design: IconDesign): Rgb | null {
   const s = design.contentScale;
-  const c: Point = { x: (p.x - 512) / s + 512, y: (p.y - 512) / s + 512 };
-  const dotsY = 470;
-  const bubbles: readonly Circle[] = [
-    { center: { x: 392, y: dotsY }, radius: 38 },
-    { center: { x: 512, y: dotsY }, radius: 38 },
-    { center: { x: 632, y: dotsY }, radius: 38 },
-  ];
-  if (bubbles.some((dot) => insideCircle(c, dot))) {
-    return BADGE_COLOR;
-  }
-  const tail: Triangle = [
-    { x: 350, y: 690 },
-    { x: 350, y: 850 },
-    { x: 520, y: 710 },
-  ];
-  if (insideTriangle(c, tail)) {
-    return BUBBLE_COLOR;
-  }
-  if (insideRoundRect(c, { center: { x: 512, y: 470 }, halfW: 330, halfH: 250, radius: 130 })) {
+  const art: Point = {
+    x: ((p.x - 512) / s + 512) * ART_SCALE,
+    y: ((p.y - 512) / s + 512) * ART_SCALE,
+  };
+  if (insideBubble(art) && !insideSmile(art)) {
     return BUBBLE_COLOR;
   }
   if (
@@ -289,8 +334,8 @@ function renderSplash(screen: SplashScreen, theme: SplashTheme, design: IconDesi
 
 /* ---------- Output ---------- */
 
-const ROUNDED: IconDesign = { contentScale: 1, badgeRadius: 224 };
-const FULL_BLEED: IconDesign = { contentScale: 0.62, badgeRadius: 0 };
+const ROUNDED: IconDesign = { contentScale: 1.08, badgeRadius: 224 };
+const FULL_BLEED: IconDesign = { contentScale: 1, badgeRadius: 0 };
 
 const outputs: readonly {
   readonly path: string;

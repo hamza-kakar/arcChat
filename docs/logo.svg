@@ -1,8 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="xyChat logo">
-  <rect width="1024" height="1024" rx="230" fill="#0E7C66"/>
-  <rect x="182" y="220" width="660" height="500" rx="130" fill="#FFFFFF"/>
-  <polygon points="350,690 350,850 520,710" fill="#FFFFFF"/>
-  <circle cx="392" cy="470" r="38" fill="#0E7C66"/>
-  <circle cx="512" cy="470" r="38" fill="#0E7C66"/>
-  <circle cx="632" cy="470" r="38" fill="#0E7C66"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1254 1254" role="img" aria-label="arcChat logo">
+  <rect width="1254" height="1254" rx="276" fill="#020623"/>
+  <path d="M242 568 A384 384 0 0 1 1008 568 Z" fill="#3BF5C4"/>
+  <path d="M242 607 H1010 V842 A110 110 0 0 1 900 952 H475 L350 1062 L312 1045 L324 950 A110 110 0 0 1 242 842 Z" fill="#3BF5C4"/>
+  <path d="M450 705 A175 105 0 0 0 800 705" fill="none" stroke="#020623" stroke-width="68" stroke-linecap="round"/>
 </svg>
