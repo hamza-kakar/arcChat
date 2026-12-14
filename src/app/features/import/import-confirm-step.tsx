@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { en } from '../../i18n/en';
+import { ImportCloseButton } from './import-close-button';
 import { formatTimestamp } from '../../../core/dates/format';
 import { formatBytes } from '../../i18n/format-string';
 import type { DetectReport } from '../../../workers/import-detect';
@@ -97,7 +98,8 @@ export function ImportConfirmStep({
     .replace('{media}', String(report.mediaFilesFound + missing));
 
   return (
-    <main className="safe-area bg-surface flex min-h-dvh">
+    <main className="safe-area bg-surface relative flex min-h-dvh">
+      <ImportCloseButton />
       <div className="mx-auto flex w-full max-w-md flex-col gap-4 px-6 py-6">
         <h1 className="text-text text-2xl font-bold">{en.import.confirmTitle}</h1>
 

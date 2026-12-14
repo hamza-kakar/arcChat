@@ -53,6 +53,7 @@ export const en = {
     proceedButton: 'Continue',
   },
   import: {
+    closeLabel: 'Close import',
     pickTitle: 'Import a WhatsApp export',
     pickBody:
       'In WhatsApp, open the chat, tap the chat name, then Export Chat (with or without media), and save the file.',

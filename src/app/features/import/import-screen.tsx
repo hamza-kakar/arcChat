@@ -11,6 +11,7 @@ import { ImportConfirmStep } from './import-confirm-step';
 import { ImportProgressStep } from './import-progress-step';
 import { ImportReportStep } from './import-report-step';
 import { ImportErrorStep } from './import-error-step';
+import { ImportCloseButton } from './import-close-button';
 import { installGateDone } from './install-gate-state';
 import { useImportFlow } from './hooks/use-import-flow';
 import { useHoldLongTask } from '../../hooks/use-long-task';
@@ -48,8 +49,9 @@ function renderStep(deps: RenderDeps) {
       );
     case 'detecting':
       return (
-        <div className="safe-area">
-          <p className="text-text-muted p-6 text-center">{en.import.detecting}</p>
+        <div className="safe-area relative min-h-dvh">
+          <ImportCloseButton />
+          <p className="text-text-muted p-6 pt-16 text-center">{en.import.detecting}</p>
         </div>
       );
     case 'confirm': {
