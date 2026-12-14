@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.1.0](https://github.com/hamza-kakar/arcChat/compare/v1.0.2...v1.1.0) (2026-12-14)
+
+
+### Features
+
+* rename the app to arcChat with a new logo ([b9e63bd](https://github.com/hamza-kakar/arcChat/commit/b9e63bdabba571a2d9aafc89d2d1b0ea71a7e25b))
+
+
+### Bug Fixes
+
+* **import:** add a close button to leave the import before it starts ([9212b77](https://github.com/hamza-kakar/arcChat/commit/9212b770d78bb9647924a666ddf9fa8460250029))
+* **pwa:** app icons and launch images failed to decode ([28a024c](https://github.com/hamza-kakar/arcChat/commit/28a024c16cbd99adb856d106e2ae24eaf0f13ada))
+
 ## [1.0.2](https://github.com/hamza-kakar/xyChat/compare/v1.0.1...v1.0.2) (2026-11-24)
 
 

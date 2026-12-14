@@ -1,7 +1,7 @@
 {
   "name": "arcchat",
   "private": true,
-  "version": "1.0.2",
+  "version": "1.1.0",
   "description": "Private, offline viewer for exported WhatsApp chats. Your chats never leave this device.",
   "license": "MIT",
   "type": "module",
