@@ -1,12 +1,12 @@
 # Security policy
 
-xyChat keeps people's private chats, so security and privacy reports are taken
+arcChat keeps people's private chats, so security and privacy reports are taken
 seriously.
 
 ## Supported versions
 
 Only the latest release receives fixes. The live app at
-<https://hamza-kakar.github.io/xyChat/> always runs the latest release.
+<https://hamza-kakar.github.io/arcChat/> always runs the latest release.
 
 ## Reporting a vulnerability
 

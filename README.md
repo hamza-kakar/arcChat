@@ -1,25 +1,25 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/banner-dark.png">
-    <img src="docs/banner-light.png" alt="xyChat: your chat exports, readable forever. Private, offline, on your own device." width="100%">
+    <img src="docs/banner-light.png" alt="arcChat: your chat exports, readable forever. Private, offline, on your own device." width="100%">
   </picture>
 </p>
 
 <p align="center">
-  <a href="https://github.com/hamza-kakar/xyChat/actions/workflows/ci.yml"><img src="https://github.com/hamza-kakar/xyChat/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://github.com/hamza-kakar/xyChat/releases/latest"><img src="https://img.shields.io/github/v/release/hamza-kakar/xyChat?sort=semver" alt="Latest release"></a>
+  <a href="https://github.com/hamza-kakar/arcChat/actions/workflows/ci.yml"><img src="https://github.com/hamza-kakar/arcChat/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/hamza-kakar/arcChat/releases/latest"><img src="https://img.shields.io/github/v/release/hamza-kakar/arcChat?sort=semver" alt="Latest release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT license"></a>
 </p>
 
-xyChat opens the chats you export from WhatsApp (**Export Chat**) and shows them
+arcChat opens the chats you export from WhatsApp (**Export Chat**) and shows them
 the way you remember them: bubbles, photos, voice notes and search, even years
 later and in airplane mode.
 
-xyChat is a web app you install on your phone or computer (a PWA). There is
+arcChat is a web app you install on your phone or computer (a PWA). There is
 no server and no account: your chats are stored inside the app on your
 device, so **they never leave it.**
 
-**Open the app:** <https://hamza-kakar.github.io/xyChat/>
+**Open the app:** <https://hamza-kakar.github.io/arcChat/>
 
 <div align="center">
 <table>
@@ -79,9 +79,9 @@ device, so **they never leave it.**
 
 Requires iOS 17 or later.
 
-1. Open <https://hamza-kakar.github.io/xyChat/> in Safari.
+1. Open <https://hamza-kakar.github.io/arcChat/> in Safari.
 2. Tap **Share → Add to Home Screen → Add**.
-3. Open xyChat from your Home Screen.
+3. Open arcChat from your Home Screen.
 
 Install it before importing: on iPhone, the Home Screen app keeps its own
 chats, separate from Safari, so chats imported in a Safari tab won't appear in
@@ -92,15 +92,29 @@ the app.
 Open the same address in Chrome or Edge and choose **Install app** (in the
 menu or the address bar). You can also use it in a normal tab.
 
+## Coming from xyChat?
+
+arcChat is the new name of xyChat, and its address changed from
+`/xyChat/` to `/arcChat/`. Your old Home Screen app keeps working offline,
+but it won't get updates. To move your chats:
+
+1. In the old xyChat app, open **Settings → Backup and restore**, tap **Make
+   backup**, then **Save backup** (or **Share backup**) to keep the file.
+2. Install arcChat from <https://hamza-kakar.github.io/arcChat/>.
+3. In arcChat, open **Settings → Backup and restore → Restore from a backup**
+   and pick that file.
+
+Then you can delete the old app.
+
 ## Import a chat
 
 1. In WhatsApp, open the chat and choose **Export Chat**, with or without media.
 2. Save the export to **Files** or your device storage.
-3. In xyChat, tap **+**, choose the export, confirm the date format and which
+3. In arcChat, tap **+**, choose the export, confirm the date format and which
    person is you, and start the import.
 
 To try it first, download the made-up
-[demo export](https://github.com/hamza-kakar/xyChat/raw/main/docs/demo/WhatsApp%20Chat%20-%20Hunza%20Trip.zip)
+[demo export](https://github.com/hamza-kakar/arcChat/raw/main/docs/demo/WhatsApp%20Chat%20-%20Hunza%20Trip.zip)
 and import it the same way (pick **Sam** as yourself).
 
 ## Privacy
@@ -150,4 +164,4 @@ described in [SECURITY.md](SECURITY.md).
 MIT, see [LICENSE](LICENSE). Third-party licenses are listed in **Settings →
 About**.
 
-<sub>xyChat is an independent project, not affiliated with WhatsApp or Meta.</sub>
+<sub>arcChat is an independent project, not affiliated with WhatsApp or Meta.</sub>

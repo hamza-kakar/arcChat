@@ -1,6 +1,6 @@
-# Contributing to xyChat
+# Contributing to arcChat
 
-Thanks for your interest in improving xyChat. Bug reports, export samples
+Thanks for your interest in improving arcChat. Bug reports, export samples
 (anonymized), translations of export phrases and pull requests are all
 welcome.
 
