@@ -42,7 +42,7 @@ const CRC_TABLE: readonly number[] = (() => {
 function crc32(bytes: Uint8Array): number {
   let crc = 0xffffffff;
   for (const byte of bytes) {
-    crc = (CRC_TABLE[crc ^ byte] ?? 0) ^ (crc >>> 8);
+    crc = (CRC_TABLE[(crc ^ byte) & 0xff] ?? 0) ^ (crc >>> 8);
   }
   return (crc ^ 0xffffffff) >>> 0;
 }

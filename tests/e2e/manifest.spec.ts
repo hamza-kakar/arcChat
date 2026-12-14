@@ -5,7 +5,7 @@
  * apple-touch-icon link must exist. No OPFS involved — runs on every engine.
  */
 import { readFileSync } from 'node:fs';
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 import * as v from 'valibot';
 
 const ManifestSchema = v.object({
@@ -34,6 +34,17 @@ const ManifestSchema = v.object({
   ),
 });
 
+/** Decodes an image in the page; a PNG with bad checksums fails here even
+ * though the server returns it with a 200. */
+async function decodedWidth(page: Page, src: string): Promise<number> {
+  return page.evaluate(async (url) => {
+    const image = new Image();
+    image.src = url;
+    await image.decode();
+    return image.naturalWidth;
+  }, src);
+}
+
 test('manifest validates and all icons resolve', async ({ page, request }) => {
   await page.goto('/');
   const origin = new URL(page.url()).origin;
@@ -48,6 +59,9 @@ test('manifest validates and all icons resolve', async ({ page, request }) => {
       const iconResponse = await request.get(`${origin}/xyChat/${icon.src}`);
       expect(iconResponse.status(), icon.src).toBe(200);
       expect(iconResponse.headers()['content-type'] ?? '').toMatch(/image\//u);
+      expect(await decodedWidth(page, `${origin}/xyChat/${icon.src}`), icon.src).toBeGreaterThan(
+        0,
+      );
     }
   }
 });
@@ -59,6 +73,7 @@ test('apple-touch-icon link resolves', async ({ page }) => {
   // page.request resolves relative URLs against the configured baseURL.
   const response = await page.request.get(href ?? '');
   expect(response.status(), `resolved ${String(href)}`).toBe(200);
+  expect(await decodedWidth(page, href ?? '')).toBe(180);
 });
 
 test('manifest name matches the APP_NAME constant', async ({ page, request }) => {
